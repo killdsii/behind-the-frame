@@ -1,0 +1,586 @@
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/Inter-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Bytesized";
+    src: url("fonts/Bytesized-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Flavors";
+    src: url("fonts/Flavors-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Micro 5";
+    src: url("fonts/Micro5-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Jersey 10";
+    src: url("fonts/Jersey10-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Jacquarda Bastarda 9";
+    src: url("fonts/JacquardaBastarda9-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pixelify Sans";
+    src: url("fonts/PixelifySans-Variable.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Bitcount Grid Single";
+    src: url("fonts/BitcountGridSingle-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* Figma's SVG text uses these local faces on every timeline slide. */
+#timeline text[font-family="Micro 5"] {
+    font-family: "Micro 5", monospace;
+}
+
+#timeline text[font-family="Inter"],
+#how-to-play text[font-family="Inter"],
+#conclusion text[font-family="Inter"] {
+    font-family: Inter, Arial, sans-serif;
+}
+
+#home text[font-family="Pixelify Sans"],
+#conclusion text[font-family="Pixelify Sans"] {
+    font-family: "Pixelify Sans", monospace;
+}
+
+#conclusion text[font-family="Bitcount Grid Single"] {
+    font-family: "Bitcount Grid Single", monospace;
+}
+
+#game text[font-family="Jersey 10"] {
+    font-family: "Jersey 10", monospace;
+}
+
+:root {
+    --game-border-radius: 14px
+}
+
+html {
+    background: #000;
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: #000
+}
+
+main {
+    position: relative;
+    isolation: isolate
+}
+
+section {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 1440/1024;
+    overflow: hidden;
+    background: transparent;
+    isolation: isolate
+}
+
+button,
+a {
+    cursor: pointer;
+    color: white;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    padding: 0;
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1), opacity .32s ease, background-color .25s ease, box-shadow .25s ease;
+    border-radius: 6px
+}
+
+section>button,
+section>a,
+#board {
+    position: absolute
+}
+
+button:hover,
+a:hover {
+    background: #ffffff14
+}
+
+:focus-visible {
+    outline: 2px solid #ffe793;
+    background: #ffffff20;
+    box-shadow: 0 0 15px #ffffff50
+}
+
+/* Soft, subtle hover: lifts slightly so users know it is selected */
+.title-hover {
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1), box-shadow .32s ease, background-color .32s ease, text-shadow .32s ease;
+    will-change: transform
+}
+
+.title-hover:hover {
+    transform: translateY(-2px);
+    background: transparent;
+    box-shadow: none;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.18)
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 10%;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(255, 231, 147, 0.9);
+    box-shadow: 0 0 5px rgba(255, 231, 147, 0.22);
+    opacity: 0;
+    transform: scaleX(.7);
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: none
+}
+
+.site-nav {
+    position: fixed;
+    z-index: 100;
+    top: 5vw;
+    left: 86.8%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    transform: translateX(-50%);
+    text-shadow: none
+}
+
+.site-nav .nav-link {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    height: 4.236vw;
+    color: #fff;
+    font-family: Bytesized, monospace;
+    font-size: 2.77778vw;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    text-decoration: none
+}
+
+.site-nav .nav-link[aria-current="location"] {
+    color: #F5E57E
+}
+
+.nav-link[aria-current="location"]::after {
+    opacity: 1;
+    transform: scaleX(1)
+}
+
+#timeline button {
+    border-radius: 50%
+}
+
+#start {
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--game-border-radius);
+    background: transparent;
+    z-index: 4
+}
+
+#start:hover,
+#start:focus-visible {
+    background: transparent;
+    box-shadow: none
+}
+
+#start .start-label {
+    display: block;
+    padding: .7em 1em;
+    border: 2px solid #fff;
+    border-radius: var(--game-border-radius);
+    background: transparent;
+    color: #fff;
+    text-shadow: 0 1px 3px #000;
+    font-family: "Jersey 10", monospace;
+    font-size: clamp(16px, 2.7778vw, 40px);
+    line-height: 1.2;
+    white-space: nowrap
+}
+
+#board {
+    inset: 17% 13%;
+    background: transparent;
+    color: white;
+    font-family: "Jersey 10", monospace;
+    text-align: center;
+    font-size: 2vw;
+    padding: 2%;
+    border: 0;
+    border-radius: var(--game-border-radius);
+    z-index: 5
+}
+
+#cards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.4vw;
+    height: 82%;
+    margin-top: 2%
+}
+
+#cards button {
+    background: rgba(0, 0, 0, .12);
+    border: 1px solid rgba(255, 255, 255, .7);
+    font-size: 4vw;
+    overflow: hidden;
+    padding: 4%;
+    color: #fff;
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1), translate .32s cubic-bezier(.22, 1, .36, 1), box-shadow .32s ease, background-color .25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+#cards button:hover {
+    transform: none;
+    translate: 0 -2px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .45)
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain
+}
+
+#board>button,
+dialog button {
+    padding: .4em 1em;
+    background: #50345c;
+    margin-left: 1em
+}
+
+#board > button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .7);
+}
+
+dialog {
+    background: #17131e;
+    color: white;
+    border: 0;
+    text-align: center;
+    max-width: 96vw
+}
+
+dialog::backdrop {
+    background: #000e
+}
+
+dialog>img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 88vw;
+    max-height: 77vh;
+    margin: 0 auto 1em;
+    object-fit: contain
+}
+
+.gallery-hit:hover {
+    background: transparent;
+    box-shadow: none
+}
+
+/* Credits section: exact Figma blend layers + looping video background */
+#credits {
+    background: #ffffff;
+    isolation: isolate
+}
+
+.credits-ellipse {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1
+}
+
+.credits-texture {
+    position: absolute;
+    left: -13.6111%;
+    top: -88.1836%;
+    width: 141.6667%;
+    height: 354.1992%;
+    object-fit: cover;
+    opacity: 0.77;
+    mix-blend-mode: color-burn;
+    pointer-events: none;
+    z-index: 2
+}
+
+.credits-video-wrap {
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 3;
+    overflow: hidden
+}
+
+.credits-video {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 71.1111%;
+    height: 140.625%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    object-fit: cover;
+    display: block
+}
+
+.credits-video-tint {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.2)
+}
+
+.credits-content {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    color: #F5F5F1;
+    font-family: Inter, Arial, sans-serif;
+    padding: 2.8% 3.89% 2.8%
+}
+
+.credits-heading {
+    margin: 0 0 1.1%;
+    font-family: "Jacquarda Bastarda 9", serif;
+    font-size: 5.20833vw;
+    font-weight: 400;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    display: block;
+    width: fit-content
+}
+
+.credits-context {
+    margin: 0 0 0.4%;
+    font-size: 1.75vw;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #F5F5F1;
+    display: block;
+    width: fit-content
+}
+
+.credits-intro {
+    margin: 0 0 1.6%;
+    font-size: 1.1vw;
+    color: #D1D1CD
+}
+
+.credits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4.5%;
+    row-gap: 1.4%;
+    flex: 1
+}
+
+.credits-col-heading {
+    margin: 0 0 1.2%;
+    font-size: 1.4vw;
+    font-weight: 800;
+    color: #F5F5F1;
+    display: block;
+    width: fit-content
+}
+
+.credits-item {
+    margin: 0 0 1.35%;
+    font-size: 1.05vw;
+    line-height: 1.3;
+    color: #F5F5F1
+}
+
+.credits-footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-top: auto;
+    padding-top: 1%
+}
+
+.credits-sub-heading {
+    margin: 0 0 0.5%;
+    font-size: 1.15vw;
+    font-weight: 800;
+    color: #F5F5F1;
+    display: block;
+    width: fit-content
+}
+
+.credits-sub-body {
+    margin: 0;
+    font-size: 1vw;
+    line-height: 1.28;
+    color: #D1D1CD
+}
+
+dialog[open] {
+    animation: dialog-in .45s cubic-bezier(.22, 1, .36, 1) both
+}
+
+dialog[open]::backdrop {
+    animation: backdrop-in .35s ease both
+}
+
+#board.board-entering {
+    animation: board-in .55s cubic-bezier(.22, 1, .36, 1) both
+}
+
+#cards button.card-entering {
+    animation: card-in .45s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: var(--card-delay, 0ms)
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(.985)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes backdrop-in {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes board-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.99)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.96)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media (max-width: 640px) {
+    .site-nav {
+        top: 3vw;
+        left: auto;
+        right: 4vw;
+        align-items: flex-end;
+        transform: none
+    }
+
+    .site-nav .nav-link {
+        height: clamp(22px, 7vw, 34px);
+        font-size: clamp(12px, 4vw, 16px);
+        text-align: right
+    }
+}
+
+
+[hidden] { display: none !important; }
+
+.scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.lift, .art-component, .credits-content :is(h2,h3,h4,p), .start-label,
+#board > span, dialog > span {
+    transition: transform .32s cubic-bezier(.22,1,.36,1);
+}
+
+.text-component, .merged-text, .art-component {
+    pointer-events: bounding-box;
+}
+
+.lift:hover, .art-component:hover, .art-component.is-lifted,
+.credits-content :is(h2,h3,h4,p):hover, #start:hover .start-label,
+#start:focus-visible .start-label, #board > span:hover, dialog > span:hover {
+    transform: translateY(-2px);
+}
+
+.merged-text:hover .text-component { transform: none; }
+#board > span, dialog > span { display: inline-block; }
+#start { background: transparent; }
+#start:focus-visible { outline-offset: -3px; }
+.scene [role=button] { cursor: pointer; }
+.scene [role=button]:focus-visible { outline-offset: 3px; }
+
+html.motion-ready main > section {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .72s ease, transform .72s cubic-bezier(.22,1,.36,1);
+}
+html.motion-ready main > section:is(.is-visible,:focus-within) {
+    opacity: 1;
+    transform: none;
+}
+section.is-visible .art-component .reveal-art {
+    animation: artwork-arrive .9s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes artwork-arrive {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+}
